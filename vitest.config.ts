@@ -8,5 +8,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   // No `include` filter: flaregate passes the exact worker test files (including tests that
   // only import `cloudflare:*`), and vitest must run whichever it is given.
-  plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
+  plugins: [
+    cloudflareTest({
+      wrangler: { configPath: "./wrangler.jsonc" },
+      // Offline/local: do not open remote proxy sessions for wrangler bindings.
+      remoteBindings: false,
+    }),
+  ],
 });
