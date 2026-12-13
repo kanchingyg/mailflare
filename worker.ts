@@ -27,6 +27,7 @@ import { hasValidSessionMutationOrigin } from "./src/lib/auth/origin";
 import { processAgentDraftJob } from "./src/lib/agent/jobs/utils";
 import { handleDavRequest, isDavPath } from "./src/lib/dav/handler";
 import { guardMtaStsHost, isMtaStsHost } from "./src/lib/deliverability/mta-sts";
+import { isWorkspaceHealthPath, workspaceHealth } from "./src/lib/workspace/health-utils";
 export { RealtimeHub } from "./src/lib/realtime/hub";
 
 export default {
@@ -46,6 +47,10 @@ export default {
 		const d1Session = isMtaStsHost(requestUrl.hostname) ? null : withD1ReadSession(rawEnv, request);
 		const env = withDatabase(withStorage(d1Session?.env ?? rawEnv));
 		const url = requestUrl;
+		// Tiny public stub for workspace/email health checks; no auth, no bindings.
+		if (isWorkspaceHealthPath(url.pathname) && request.method === "GET") {
+			return Response.json(workspaceHealth());
+		}
 		if (url.pathname === "/api/realtime") {
 			if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
 				return new Response("Expected WebSocket upgrade", { status: 426 });

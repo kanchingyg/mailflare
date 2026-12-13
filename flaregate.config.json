@@ -1,0 +1,9 @@
+{
+	"testRunner": "split",
+	"fullSweepThreshold": 10000,
+	"dryRun": false,
+	"tests": [
+		"src/lib/workspace/**/*.{test,spec}.{ts,tsx,mts,js,mjs}",
+		"**/*.worker.{test,spec}.{ts,tsx,mts,js,mjs}"
+	]
+}
